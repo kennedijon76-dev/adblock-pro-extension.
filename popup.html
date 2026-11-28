@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube AdBlock</title>
+    <style>:root{--bg:#fff;--fg:#111;--muted:#6b7280;--card:#f4f4f5;--border:#e4e4e7;--red:#dc2626;--green:#2e7d32}@media (prefers-color-scheme:dark){:root{--bg:#1f1f1f;--fg:#eee;--muted:#a1a1aa;--card:#2a2a2a;--border:#3f3f46;--red:#f87171;--green:#4caf50}}*{box-sizing:border-box}body{background:var(--bg);width:300px;color:var(--fg);margin:0;padding:16px;font-family:system-ui,sans-serif}.head{align-items:center;gap:12px;margin-bottom:14px;display:flex}.logo{border-radius:10px;width:40px;height:40px;transition:filter .2s}body.off .logo{filter:grayscale()opacity(.55)}h1{margin:0;font-size:16px}.sub{color:var(--green);margin:2px 0 0;font-size:12px;font-weight:600}body.off .sub{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;padding:10px 12px;font-size:13px;display:flex}.dim{opacity:.5}.stats{grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px;display:grid}.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px}.num{color:var(--red);font-size:26px;font-weight:700;line-height:1}.label{color:var(--muted);margin-top:4px;font-size:12px}.foot{color:var(--muted);justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;display:flex}button{background:var(--bg);color:var(--fg);border:1px solid var(--border);font:inherit;cursor:pointer;border-radius:6px;padding:5px 12px;font-size:12px}button:hover{background:var(--border)}.switch{flex:none;width:44px;height:24px;position:relative}.switch input{opacity:0;width:0;height:0}.slider{cursor:pointer;background:#bbb;border-radius:24px;transition:all .2s;position:absolute;inset:0}.slider:before{content:"";background:#fff;border-radius:50%;width:18px;height:18px;transition:all .2s;position:absolute;top:3px;left:3px}input:checked+.slider{background:var(--green)}input:checked+.slider:before{transform:translate(20px)}input:disabled+.slider{cursor:default}</style>
+    <script type="module" crossorigin src="./popup.js"></script>
+    <link rel="modulepreload" crossorigin href="./chunks/stats.js">
+  </head>
+  <body>
+    <header class="head">
+      <img class="logo" src="./icons/icon-48.png" alt="" />
+      <div>
+        <h1>YouTube AdBlock</h1>
+        <p class="sub" id="status-text">Işleýär</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <span>Reklamany bloklamak</span>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <div id="options">
+      <section class="card">
+        <span>Wideo reklamalaryny geç</span>
+        <label class="switch">
+          <input type="checkbox" id="skip-video" />
+          <span class="slider"></span>
+        </label>
+      </section>
+      <section class="card">
+        <span>Banner reklamalary gizle</span>
+        <label class="switch">
+          <input type="checkbox" id="hide-banners" />
+          <span class="slider"></span>
+        </label>
+      </section>
+    </div>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="num" id="today">0</div>
+        <div class="label">şu gün geçildi</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="total">0</div>
+        <div class="label">jemi geçildi</div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span id="version"></span>
+      <button id="reset">Sanawy nolla</button>
+    </footer>
+
+  </body>
+</html>

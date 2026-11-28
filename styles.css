@@ -1,0 +1,26 @@
+/*
+ * Banner we ýan reklamalary gizleýär.
+ * [data-yab-off]         - extension doly öçük
+ * [data-yab-no-cosmetic] - "Banner reklamalary gizle" öçük
+ * Atributlary content.ts goýýar. YouTube seçijilerini üýtgedende şu sanaw täzelenýär.
+ */
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) #masthead-ad,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) #player-ads,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) ytd-ad-slot-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) ytd-in-feed-ad-layout-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) ytd-display-ad-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) ytd-promoted-sparkles-web-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) ytd-promoted-video-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) ytd-banner-promo-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) ytd-statement-banner-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) ytd-companion-slot-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic])
+  ytd-player-legacy-desktop-watch-ads-renderer,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic])
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) .ytp-ad-overlay-container,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic]) .ytp-ad-overlay-slot,
+:root:not([data-yab-off]):not([data-yab-no-cosmetic])
+  ytd-rich-item-renderer:has(ytd-ad-slot-renderer) {
+  display: none !important;
+}
